@@ -1,0 +1,12 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.9
+  - pandas
+  - numpy
+  - biopython
+  - scikit-learn
+  - pip
+  - pip:
+      - git+https://github.com/tlawrence3/amPEPpy.git

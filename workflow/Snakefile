@@ -5,8 +5,16 @@ import numpy as np
 
 (samples,) = glob_wildcards("samples/{sample}.faa")
 
+# AMP Scanner v2 model, released under GPLv3 by Dan Veltri.
+AMPSCAN_MODEL_URL = config.get(
+    "ampscan_model_url",
+    "https://raw.githubusercontent.com/dan-veltri/amp-scanner-v2/main/trained-models/020419_FULL_MODEL.h5",
+)
+AMPSCAN_MODEL = config.get("ampscan_model", "resources/020419_FULL_MODEL.h5")
+
 
 localrules:
+    ampscan_model,
     seqlength,
     ampgram,
     ampep,
@@ -36,15 +44,24 @@ rule ampgram:
     output:
         temp("results/{sample}_ampgram.csv"),
     threads: 3
+    conda:
+        "envs/ampgram.yaml"
     script:
         "scripts/ampgram.R"
+
+
+rule ampscan_model:
+    output:
+        AMPSCAN_MODEL,
+    shell:
+        "mkdir -p $(dirname {output}) && curl -L -o {output} " + AMPSCAN_MODEL_URL
 
 
 rule ampep:
     input:
         "samples/{sample}.faa",
     conda:
-        "amPEP"
+        "envs/ampep.yaml"
     output:
         temp("results/{sample}_amppeppre.tsv"),
     shell:
@@ -65,13 +82,14 @@ rule processampep:
 
 rule ampscan:
     input:
-        "samples/{sample}.faa",
+        fasta="samples/{sample}.faa",
+        model=AMPSCAN_MODEL,
     output:
         temp("results/{sample}_amp.csv"),
     conda:
         "envs/amp.yaml"
     shell:
-        "python3.6 workflow/scripts/amp_scanner_predict.py {input} workflow/scripts/020419_FULL_MODEL.h5"
+        "python workflow/scripts/amp_scanner_predict.py {input.fasta} {input.model} {output}"
 
 
 rule processampscan:
