@@ -44,8 +44,6 @@ rule ampgram:
     output:
         temp("results/{sample}_ampgram.csv"),
     threads: 3
-    conda:
-        "envs/ampgram.yaml"
     script:
         "scripts/ampgram.R"
 
@@ -54,7 +52,7 @@ rule ampscan_model:
     output:
         AMPSCAN_MODEL,
     shell:
-        "mkdir -p $(dirname {output}) && curl -L -o {output} " + AMPSCAN_MODEL_URL
+        "mkdir -p $(dirname {output}) && curl -fL -o {output} " + AMPSCAN_MODEL_URL
 
 
 rule ampep:

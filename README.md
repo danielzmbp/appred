@@ -11,10 +11,12 @@ with a pair plot of the individual scores.
 - Conda (or Mamba)
 - Snakemake, with pandas, seaborn and scipy available in the environment it runs from
 
-Everything else is installed by Snakemake from `workflow/envs` when run with
-`--use-conda`:
+- R with the tidyverse, [AmpGram](https://github.com/michbur/AmpGram) and
+  AmpGramModel, in the environment Snakemake runs from
+
+The other two predictors are installed by Snakemake from `workflow/envs` when
+run with `--use-conda`:
 - [Ampep](https://github.com/tlawrence3/amPEPpy)
-- [AmpGram](https://github.com/michbur/AmpGram)
 - [AMP scanner v2](https://github.com/dan-veltri/amp-scanner-v2)
 
 The AMP Scanner v2 model (`020419_FULL_MODEL.h5`, GPLv3, by Dan Veltri) is not
@@ -24,8 +26,7 @@ it at a local copy instead with `--config ampscan_model=<path>`. The model was
 saved with Keras 2, so it is loaded through the `tf-keras` compatibility
 package; the predictions are identical to the ones in `results/candidates.csv`.
 
-The AmpGram environment installs R and the tidyverse, but `AmpGram` and
-`AmpGramModel` themselves are not on CRAN and have to be installed from GitHub:
+`AmpGram` and `AmpGramModel` can be installed from GitHub:
 
 ```r
 devtools::install_github("michbur/AmpGram")
